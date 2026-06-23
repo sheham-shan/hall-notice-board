@@ -17,14 +17,14 @@ function App() {
 
   const fetchNotices = async () => {
     setLoading(true)
-    const res = await fetch('http://localhost:5000/api/notices')
+    const res = await fetch('https://hall-notice-board.onrender.com/api/notices')
     const data = await res.json()
     setNotices(data)
     setLoading(false)
   }
 
   const addNotice = async () => {
-    await fetch('http://localhost:5000/api/notices', {
+    await fetch('https://hall-notice-board.onrender.com/api/notices', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ title, content })
@@ -35,13 +35,13 @@ function App() {
   }
 
   const deleteNotice = async (id) => {
-    await fetch(`http://localhost:5000/api/notices/${id}`, {
+    await fetch(`https://hall-notice-board.onrender.com/api/notices/${id}`, {
       method: 'DELETE'
     })
     fetchNotices()
   }
   const login = async () => {
-    const res = await fetch('http://localhost:5000/api/auth/login', {
+    const res = await fetch('https://hall-notice-board.onrender.com/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password })
